@@ -149,25 +149,34 @@ async function build() {
   await processDirectory(src, path.join(dist, "src"));
 
   // -------------------------
-  // Minify Root HTML
+  // Minify Root HTML Files
   // -------------------------
 
-  console.log("Minifying index.html...");
+  console.log("Minifying root HTML files...");
 
-  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  const htmlFiles = ["index.html", "project.html"];
 
-  const minifiedHTML = await minify(html, {
-    collapseWhitespace: true,
-    removeComments: true,
-    removeRedundantAttributes: true,
-    removeEmptyAttributes: true,
-    useShortDoctype: true,
-    minifyCSS: true,
-    minifyJS: true,
-  });
+  for (const file of htmlFiles) {
+    const sourcePath = path.join(__dirname, file);
 
-  fs.writeFileSync(path.join(dist, "index.html"), minifiedHTML);
+    if (!fs.existsSync(sourcePath)) continue;
 
+    const html = fs.readFileSync(sourcePath, "utf8");
+
+    const minifiedHTML = await minify(html, {
+      collapseWhitespace: true,
+      removeComments: true,
+      removeRedundantAttributes: true,
+      removeEmptyAttributes: true,
+      useShortDoctype: true,
+      minifyCSS: true,
+      minifyJS: true,
+    });
+
+    fs.writeFileSync(path.join(dist, file), minifiedHTML);
+
+    console.log(`Minified: ${file}`);
+  }
   // -------------------------
   // Copy Public Folder
   // -------------------------
