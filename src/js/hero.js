@@ -4,7 +4,7 @@ const errorMessage = document.getElementById("error-message");
 
 export async function getProfile() {
   try {
-    const response = await fetch(new URL("./data.json", import.meta.url));
+    const response = await fetch(new URL("../api/data.json", import.meta.url));
 
     if (!response.ok) {
       throw new Error(`HTTP error: ${response.status}`);
@@ -181,7 +181,7 @@ export async function getProfile() {
       "border-2",
       "border-red-700",
     );
-    
+
     if (!error.response) {
       errorMessage.textContent = "مشکلی در دریافت اطلاعات بوجود آمده است";
     } else if (error.response.status === 404) {

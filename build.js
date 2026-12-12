@@ -3,19 +3,24 @@ const path = require("path");
 const { execSync } = require("child_process");
 const JavaScriptObfuscator = require("javascript-obfuscator");
 const { minify } = require("html-minifier-terser");
+const CleanCSS = require("clean-css");
 
 const dist = path.join(__dirname, "dist");
+const src = path.join(__dirname, "src");
+const publicDir = path.join(__dirname, "public");
 
-// حذف dist قبلی
+// -------------------------
+// Clean Dist
+// -------------------------
+
 if (fs.existsSync(dist)) {
   fs.rmSync(dist, { recursive: true, force: true });
 }
 
-// ساخت پوشه‌های مورد نیاز
-fs.mkdirSync(path.join(dist, "src"), { recursive: true });
+fs.mkdirSync(dist, { recursive: true });
 
 // -------------------------
-// 1. Build Tailwind CSS
+// Tailwind CSS Build
 // -------------------------
 
 console.log("Building Tailwind CSS...");
@@ -26,62 +31,181 @@ execSync(
 );
 
 // -------------------------
-// 2. Obfuscate JavaScript
+// JavaScript Obfuscator
 // -------------------------
 
-console.log("Obfuscating JavaScript...");
-
-const js = fs.readFileSync("./src/main.js", "utf8");
-
-const obfuscated = JavaScriptObfuscator.obfuscate(js, {
+const obfuscatorOptions = {
   compact: true,
   controlFlowFlattening: true,
   deadCodeInjection: true,
   stringArray: true,
   stringArrayEncoding: ["base64"],
   stringArrayThreshold: 0.75,
-});
-
-fs.writeFileSync(
-  path.join(dist, "src", "main.js"),
-  obfuscated.getObfuscatedCode(),
-);
-
-/* Copy all source files to dist/src */
-fs.cpSync("./src", path.join(dist, "src"), {
-  recursive: true,
-  filter: (source) => {
-    return !["input.css", "main.js"].includes(path.basename(source));
-  },
-});
+};
 
 // -------------------------
-// 3. Minify HTML
+// File Processor
 // -------------------------
 
-console.log("Minifying HTML...");
+async function processDirectory(source, destination) {
+  fs.mkdirSync(destination, { recursive: true });
 
-const html = fs.readFileSync("./index.html", "utf8");
+  const files = fs.readdirSync(source, { withFileTypes: true });
 
-minify(html, {
-  collapseWhitespace: true,
-  removeComments: true,
-  removeRedundantAttributes: true,
-  removeEmptyAttributes: true,
-  useShortDoctype: true,
-}).then((result) => {
-  fs.writeFileSync(path.join(dist, "index.html"), result);
+  for (const file of files) {
+    const sourcePath = path.join(source, file.name);
+    const destinationPath = path.join(destination, file.name);
 
-  console.log("HTML minified.");
-  console.log("Build completed successfully!");
-});
+    if (file.isDirectory()) {
+      await processDirectory(sourcePath, destinationPath);
+      continue;
+    }
 
-// -------------------------
-// 4. Copy public folder
-// -------------------------
+    const extension = path.extname(file.name).toLowerCase();
 
-if (fs.existsSync("./public")) {
-  fs.cpSync("./public", path.join(dist, "public"), {
-    recursive: true,
-  });
+    // Skip Tailwind input and generated output
+    if (
+      sourcePath === path.join(src, "input.css") ||
+      sourcePath === path.join(src, "output.css")
+    ) {
+      continue;
+    }
+
+    let content;
+
+    // JavaScript
+    if (extension === ".js") {
+      console.log(`Obfuscating: ${file.name}`);
+
+      content = fs.readFileSync(sourcePath, "utf8");
+
+      const obfuscated = JavaScriptObfuscator.obfuscate(
+        content,
+        obfuscatorOptions,
+      );
+
+      fs.writeFileSync(destinationPath, obfuscated.getObfuscatedCode());
+    }
+
+    // CSS
+    else if (extension === ".css") {
+      console.log(`Minifying CSS: ${file.name}`);
+
+      content = fs.readFileSync(sourcePath, "utf8");
+
+      const result = new CleanCSS({ level: 2 }).minify(content);
+
+      if (result.errors.length) {
+        throw new Error(result.errors.join("\n"));
+      }
+
+      fs.writeFileSync(destinationPath, result.styles);
+    }
+
+    // JSON
+    else if (extension === ".json") {
+      console.log(`Minifying JSON: ${file.name}`);
+
+      content = fs.readFileSync(sourcePath, "utf8");
+
+      const result = JSON.stringify(JSON.parse(content));
+
+      fs.writeFileSync(destinationPath, result);
+    }
+
+    // HTML
+    else if (extension === ".html") {
+      console.log(`Minifying HTML: ${file.name}`);
+
+      content = fs.readFileSync(sourcePath, "utf8");
+
+      const result = await minify(content, {
+        collapseWhitespace: true,
+        removeComments: true,
+        removeRedundantAttributes: true,
+        removeEmptyAttributes: true,
+        useShortDoctype: true,
+        minifyCSS: true,
+        minifyJS: true,
+      });
+
+      fs.writeFileSync(destinationPath, result);
+    }
+
+    // Other files
+    else {
+      fs.copyFileSync(sourcePath, destinationPath);
+    }
+  }
 }
+
+// -------------------------
+// Process Source Files
+// -------------------------
+
+async function build() {
+  console.log("Processing source files...");
+
+  await processDirectory(src, path.join(dist, "src"));
+
+  // -------------------------
+  // Minify Root HTML
+  // -------------------------
+
+  console.log("Minifying index.html...");
+
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+
+  const minifiedHTML = await minify(html, {
+    collapseWhitespace: true,
+    removeComments: true,
+    removeRedundantAttributes: true,
+    removeEmptyAttributes: true,
+    useShortDoctype: true,
+    minifyCSS: true,
+    minifyJS: true,
+  });
+
+  fs.writeFileSync(path.join(dist, "index.html"), minifiedHTML);
+
+  // -------------------------
+  // Copy Public Folder
+  // -------------------------
+
+  console.log("Copying public assets...");
+
+  if (fs.existsSync(publicDir)) {
+    const publicFiles = fs.readdirSync(publicDir);
+
+    for (const file of publicFiles) {
+      const sourcePath = path.join(publicDir, file);
+      const destinationPath = path.join(dist, file);
+
+      fs.cpSync(sourcePath, destinationPath, {
+        recursive: true,
+      });
+    }
+  }
+
+  // -------------------------
+  // Copy SEO Files
+  // -------------------------
+
+  for (const file of ["robots.txt", "sitemap.xml", "CNAME"]) {
+    const sourcePath = path.join(__dirname, file);
+
+    if (fs.existsSync(sourcePath)) {
+      fs.copyFileSync(sourcePath, path.join(dist, file));
+    }
+  }
+
+  console.log("-------------------------");
+  console.log("Build completed successfully!");
+  console.log("All source files processed.");
+  console.log("-------------------------");
+}
+
+build().catch((error) => {
+  console.error("Build failed:", error);
+  process.exit(1);
+});

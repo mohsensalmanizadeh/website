@@ -8,7 +8,9 @@ let skillsSwiper;
 
 export async function getSkills() {
   try {
-    const response = await fetch(new URL("./skills.json", import.meta.url));
+    const response = await fetch(
+      new URL("../api/skills.json", import.meta.url),
+    );
 
     const skills = await response.json();
 

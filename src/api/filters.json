@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "name": "نوع پروژه",
+    "options": [
+      {
+        "id": 1,
+        "name": "front-end",
+        "slug": null
+      },
+      {
+        "id": 2,
+        "name": "Back-end",
+        "slug": null
+      },
+      {
+        "id": 3,
+        "name": "Mobile App",
+        "slug": null
+      },
+      {
+        "id": 4,
+        "name": "UI/UX design",
+        "slug": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "حوزه کاری",
+    "options": [
+      {
+        "id": 5,
+        "name": "فروشگاهی",
+        "slug": null
+      },
+      {
+        "id": 6,
+        "name": "وبسایت شخصی",
+        "slug": null
+      },
+      {
+        "id": 7,
+        "name": "پنل مدیریتی",
+        "slug": null
+      },
+      {
+        "id": 8,
+        "name": "فین تک",
+        "slug": null
+      },
+      {
+        "id": 9,
+        "name": "متفرقه",
+        "slug": null
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "وضعیت پروژه",
+    "options": [
+      {
+        "id": 10,
+        "name": "تکمیل شده",
+        "slug": null
+      },
+      {
+        "id": 11,
+        "name": "در حال توسعه",
+        "slug": null
+      },
+      {
+        "id": 12,
+        "name": "غیر فعال",
+        "slug": null
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "نوع همکاری",
+    "options": [
+      {
+        "id": 13,
+        "name": "شخصی",
+        "slug": null
+      },
+      {
+        "id": 14,
+        "name": "تیمی",
+        "slug": null
+      },
+      {
+        "id": 15,
+        "name": "فریلنسری / کلاینت",
+        "slug": null
+      }
+    ]
+  }
+]

@@ -7,7 +7,9 @@ let swiper;
 
 export async function getProject() {
   try {
-    const response = await fetch(new URL("./project.json", import.meta.url));
+    const response = await fetch(
+      new URL("../api/project.json", import.meta.url),
+    );
 
     const projects = await response.json();
 

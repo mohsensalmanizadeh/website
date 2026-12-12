@@ -1,17 +1,19 @@
-export function header() {
-  const header = document.createElement("header");
-  header.id = "header";
-  header.className = "fixed right-0 left-0 bg-white z-50";
+class header extends HTMLElement {
+  connectedCallback() {
+    if (this.dataset.renderd === "true") {
+      return;
+    }
 
-  header.innerHTML = `
-    <section
+    this.dataset.renderd = "true";
+    this.innerHTML = `
+        <section
         class="xl:max-w-[80%] mx-auto flex gap-1 md:flex-row-reverse justify-between items-center py-4 px-4 z-50"
       >
         <button id="menu-button" class="p-2 text-black z-50 md:hidden cursor-pointer">
           <i id="menu-icon" class="fa-solid fa-bars text-3xl"></i>
         </button>
         <div
-          class="relative hidden md:flex md:flex-row-reverse py-5 w-75.5 items-center justify-around overflow-hidden rounded-[17px] bg-black px-3"
+          class="relative hidden md:flex md:flex-row-reverse py-5 w-75.5 items-center justify-between overflow-hidden rounded-[17px] bg-black px-3"
         >
           <!-- متن -->
           <span class="relative z-10 flex-1 text-center text-sm text-white">
@@ -25,16 +27,16 @@ export function header() {
         <!--  -->
         <nav
           id="menu"
-          class="absolute inset-0 flex sl:flex-col items-center justify-center gap-12 px-6 text-sm font-medium w-full bg-white shadow-sm transition-all duration-300 h-80 md:translate-0 md:rounded-2xl md:static md:h-auto md:w-112.5 md:flex-row md:bg-black md:text-white md:py-5! xl:w-157 rounded-b-4xl -translate-y-full z-40  ease-in "
+          class="absolute inset-0 flex sl:flex-col items-center justify-center gap-12 px-6 text-sm font-medium w-full bg-white shadow-sm transition-all duration-300 h-70 md:translate-0 md:rounded-2xl md:static md:h-auto md:w-112.5 md:flex-row md:bg-black md:text-white md:py-5! xl:w-157 rounded-b-4xl -translate-y-full z-40  ease-in "
         >
           <ul
-            class="mt-17 flex flex-col items-center justify-center gap-7 md:flex-row md:m-auto"
+            class="mt-15 flex flex-col items-center justify-center gap-7 md:flex-row md:m-auto"
           >
             <li
               class="btext-center py-2 px-3 rounded-lg md:bg-transparent md:p-0 md:w-auto"
             >
               <a
-                href="#home"
+                href="./index.html"
                 class="transition-colors text-gray-800 font-bold text-sm md:text-white"
                 >خانه</a
               >
@@ -43,18 +45,9 @@ export function header() {
               class="text-center py-2 px-3 rounded-lg md:bg-transparent md:p-0 md:w-auto"
             >
               <a
-                href="#projects"
+                href="./project.html"
                 class="transition-colors text-gray-800 font-bold text-sm md:text-white"
                 >نمونه‌کارها</a
-              >
-            </li>
-            <li
-              class="text-center py-2 px-3 rounded-lg md:bg-transparent md:p-0 md:w-auto"
-            >
-              <a
-                href="#projects"
-                class="transition-colors text-gray-800 font-bold text-sm md:text-white"
-                >وبلاگ</a
               >
             </li>
             <li
@@ -82,21 +75,22 @@ export function header() {
           </a>
         </button>
       </section>
-  `;
+    `;
 
-  return header;
+    const menu = this.querySelector("#menu");
+    const menuButton = this.querySelector("#menu-button");
+    const menuIcon = this.querySelector("#menu-icon");
+
+    //  Toggle mobile navigation menu and its icon
+
+    menuButton.addEventListener("click", () => {
+      menuIcon.classList.toggle("fa-bars");
+      menuIcon.classList.toggle("fa-xmark");
+      menu.classList.toggle("-translate-y-full");
+    });
+  }
 }
 
-export function headerMenu() {
-  const menu = document.getElementById("menu");
-  const menuButton = document.getElementById("menu-button");
-  const menuIcon = document.getElementById("menu-icon");
-
-  //  Toggle mobile navigation menu and its icon
-
-  menuButton.addEventListener("click", () => {
-    menuIcon.classList.toggle("fa-bars");
-    menuIcon.classList.toggle("fa-xmark");
-    menu.classList.toggle("-translate-y-full");
-  });
+if (!customElements.get("header-site")) {
+  customElements.define("header-site", header);
 }
