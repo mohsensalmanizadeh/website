@@ -302,8 +302,8 @@ function renderProjects(projects) {
                 ${project.description}
               </p>
 
-              <div class="mt-10 flex justify-between items-center w-full">
-                <div class="flex">
+              <div class="mt-10 flex flex-col sm:flex-row justify-between items-center w-full">
+                <div class="flex ">
                   ${project.technologies
                     .map(
                       (technology) =>
@@ -316,7 +316,7 @@ function renderProjects(projects) {
                       href="${project.link || "#"}"
                       target="_blank"
                       rel="noopener noreferrer"
-                     class="bg-[#7E7E7E] py-3 px-10 rounded-2xl mt-5"
+                     class="bg-[#7E7E7E] py-3 px-3 rounded-2xl mt-5 w-full sm:w-auto"
                     >
                    مشاهده وبسایت
                     <i class="fa fa-arrow-left"></i>

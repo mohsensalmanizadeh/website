@@ -14,8 +14,6 @@ class siteFooter extends HTMLElement {
 
       const footerData = footerApi[0];
 
-      console.log(footerData.phone);
-
       this.innerHTML = `
         <div class="bg-black p-3 mt-10">
           <div class="grid grid-cols-2 gap-2 items-center md:grid-cols-3 lg:gap-3">
@@ -24,9 +22,9 @@ class siteFooter extends HTMLElement {
               <h3 class="font-bold text-2xl">لینک های مفید</h3>
 
               <ul class="flex flex-col gap-3.5">
-                <li class="text-lg"><a href="#">نمونه کار های من</a></li>
+                <li class="text-lg"><a href="../project.html">نمونه کار های من</a></li>
                 <li class="text-lg"><a href="#">درباره من</a></li>
-                <li class="text-lg"><a href="#">مهارت من</a></li>
+                <li class="text-lg"><a href="./skills.html">مهارت من</a></li>
                 <li class="text-lg"><a href="#">بلاگ</a></li>
               </ul>
             </div>

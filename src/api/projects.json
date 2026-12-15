@@ -6,37 +6,37 @@
     "client": "Personal Project",
     "duration": "1 ماه",
     "description": "یک لندینگ پیج دندان پزشکی که با تیلویند سی اس اس  در حال تکمیل شدن است.",
-    "image": "public/img/tailwind.jpeg",
+    "image": "img/tailwind.jpeg",
     "link": "https://mohsensalmanizadeh.github.io/DentalCare/",
     "technologies": [
       {
         "id": 1,
         "name": "TailwindCss",
-        "icon": "public/img/tailwind.jpeg",
+        "icon": "img/tailwind.jpeg",
         "url": null
       },
       {
         "id": 3,
         "name": "HTML",
-        "icon": "public/img/html .png",
+        "icon": "img/html.png",
         "url": null
       },
       {
         "id": 4,
         "name": "Java Script",
-        "icon": "public/img/Js.png",
+        "icon": "img/Js.png",
         "url": null
       }
     ],
     "filters": [
       {
         "id": 3,
-        "name": "Mobile App",
+        "name": "front-end",
         "slug": null
       },
       {
         "id": 5,
-        "name": "فروشگاهی",
+        "name": "وبسایت شخصی",
         "slug": null
       },
       {
@@ -46,12 +46,12 @@
       },
       {
         "id": 12,
-        "name": "غیر فعال",
+        "name": "در حال توسعه",
         "slug": null
       },
       {
         "id": 15,
-        "name": "فریلنسری / کلاینت",
+        "name": "شخصی",
         "slug": null
       }
     ]
@@ -63,26 +63,26 @@
     "client": "Personal Project",
     "duration": "1 ماه",
     "description": "یک صفحه  خاص و تاریخی که تاریخ کشور ایران را به نمایش میگذارد.",
-    "image": "public/img/html .png",
+    "image": "img/html.png",
     "link": "https://mohsensalmanizadeh.github.io/Cyrus-Project/",
     "technologies": [
       {
         "id": 1,
         "name": "Java Script",
-        "icon": "public/img/Js.png",
+        "icon": "img/Js.png",
         "url": null
       },
       {
         "id": 4,
         "name": "HTML",
-        "icon": "public/img/html .png",
+        "icon": "img/html.png",
         "url": null
       }
     ],
     "filters": [
       {
         "id": 2,
-        "name": "Back-end",
+        "name": "front-end",
         "slug": null
       },
       {
@@ -92,12 +92,12 @@
       },
       {
         "id": 8,
-        "name": "فین تک",
+        "name": "متفرقه",
         "slug": null
       },
       {
         "id": 11,
-        "name": "در حال توسعه",
+        "name": "تکمیل شده",
         "slug": null
       },
       {
@@ -114,32 +114,32 @@
     "client": "Personal Project",
     "duration": "1 ماه",
     "description": "فروشگاه کاستومی یک فروشگاه تک صفحه ای  که کاملا متفاوت است",
-    "image": "public/img/html .png",
+    "image": "img/html.png",
     "link": "https://awat-dev.github.io/customme/",
     "technologies": [
       {
         "id": 1,
         "name": "Java Script",
-        "icon": "public/img/Js.png",
+        "icon": "img/Js.png",
         "url": null
       },
       {
         "id": 2,
         "name": "HTML",
-        "icon": "public/img/html .png",
+        "icon": "img/html.png",
         "url": null
       },
       {
         "id": 3,
         "name": "CSS",
-        "icon": "public/img/css-3.png",
+        "icon": "img/css-3.png",
         "url": null
       }
     ],
     "filters": [
       {
         "id": 1,
-        "name": "front-end",
+        "name": "فروشگاهی",
         "slug": null
       },
       {
@@ -176,25 +176,25 @@
     "client": "Personal Project",
     "duration": "1 هفته",
     "description": "یک وبسایت شخصی برای نمایش دادن اطلاعات و مهارت های خود",
-    "image": "public/img/html .png",
+    "image": "img/html.png",
     "link": "https://mohsensalmanizadeh.github.io/Portfolio-Html-css/",
     "technologies": [
       {
         "id": 1,
         "name": "Java Script",
-        "icon": "public/img/Js.png",
+        "icon": "img/Js.png",
         "url": null
       },
       {
         "id": 2,
         "name": "HTML",
-        "icon": "public/img/html .png",
+        "icon": "img/html.png",
         "url": null
       },
       {
         "id": 3,
         "name": "TailwindCss",
-        "icon": "public/img/tailwind.jpeg",
+        "icon": "img/tailwind.jpeg",
         "url": null
       }
     ],
@@ -238,25 +238,25 @@
     "client": "Personal Project",
     "duration": "1 هفته",
     "description": "وبسایت درگاه پرداخت زرین پال که  برای تمرین و یادگیری صفحه اصلی آن را با Tailwind Css طراحی و پیاده سازی کردم",
-    "image": "public/img/tailwind.jpeg",
+    "image": "img/tailwind.jpeg",
     "link": "https://awat-dev.github.io/zarinpal-clone/",
     "technologies": [
       {
         "id": 1,
         "name": "Java Script",
-        "icon": "public/img/Js.png",
+        "icon": "img/Js.png",
         "url": null
       },
       {
         "id": 2,
         "name": "HTML",
-        "icon": "public/img/html .png",
+        "icon": "img/html.png",
         "url": null
       },
       {
         "id": 3,
         "name": "CSS",
-        "icon": "public/img/css-3.png",
+        "icon": "img/css-3.png",
         "url": null
       }
     ],
@@ -288,7 +288,7 @@
       },
       {
         "id": 15,
-        "name": "فریلنسری / کلاینت",
+        "name": "تیمی",
         "slug": null
       }
     ]

@@ -50,7 +50,7 @@ export async function getProfile() {
         >
           <!-- شکل آبی پشت عکس -->
           <img
-            src="public/img/background-accent-clip.svg"
+            src="img/background-accent-clip.svg"
             alt=""
             aria-hidden="true"
             class="absolute top-[-5%] -z-10 h-full w-full translate-x-[4%] translate-y-[7%]"
