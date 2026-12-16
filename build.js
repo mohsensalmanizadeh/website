@@ -5,9 +5,10 @@ const JavaScriptObfuscator = require("javascript-obfuscator");
 const { minify } = require("html-minifier-terser");
 const CleanCSS = require("clean-css");
 
-const dist = path.join(__dirname, "dist");
-const src = path.join(__dirname, "src");
-const publicDir = path.join(__dirname, "public");
+const root = __dirname;
+const dist = path.join(root, "dist");
+const src = path.join(root, "src");
+const publicDir = path.join(root, "public");
 
 // -------------------------
 // Clean Dist
@@ -44,7 +45,21 @@ const obfuscatorOptions = {
 };
 
 // -------------------------
-// File Processor
+// HTML Minifier Options
+// -------------------------
+
+const htmlOptions = {
+  collapseWhitespace: true,
+  removeComments: true,
+  removeRedundantAttributes: true,
+  removeEmptyAttributes: true,
+  useShortDoctype: true,
+  minifyCSS: true,
+  minifyJS: true,
+};
+
+// -------------------------
+// Process Directory
 // -------------------------
 
 async function processDirectory(source, destination) {
@@ -119,15 +134,7 @@ async function processDirectory(source, destination) {
 
       content = fs.readFileSync(sourcePath, "utf8");
 
-      const result = await minify(content, {
-        collapseWhitespace: true,
-        removeComments: true,
-        removeRedundantAttributes: true,
-        removeEmptyAttributes: true,
-        useShortDoctype: true,
-        minifyCSS: true,
-        minifyJS: true,
-      });
+      const result = await minify(content, htmlOptions);
 
       fs.writeFileSync(destinationPath, result);
     }
@@ -140,81 +147,91 @@ async function processDirectory(source, destination) {
 }
 
 // -------------------------
-// Process Source Files
+// Process Root HTML Files
 // -------------------------
 
-async function build() {
-  console.log("Processing source files...");
+async function processRootHTML() {
+  console.log("Processing root HTML files...");
 
-  await processDirectory(src, path.join(dist, "src"));
+  const files = fs.readdirSync(root, { withFileTypes: true });
 
-  // -------------------------
-  // Minify Root HTML Files
-  // -------------------------
-
-  console.log("Minifying root HTML files...");
-
-  const htmlFiles = ["index.html", "project.html"];
+  const htmlFiles = files.filter(
+    (file) =>
+      file.isFile() && path.extname(file.name).toLowerCase() === ".html",
+  );
 
   for (const file of htmlFiles) {
-    const sourcePath = path.join(__dirname, file);
+    const sourcePath = path.join(root, file.name);
+    const destinationPath = path.join(dist, file.name);
 
-    if (!fs.existsSync(sourcePath)) continue;
+    console.log(`Minifying: ${file.name}`);
 
-    const html = fs.readFileSync(sourcePath, "utf8");
+    const content = fs.readFileSync(sourcePath, "utf8");
+    const result = await minify(content, htmlOptions);
 
-    const minifiedHTML = await minify(html, {
-      collapseWhitespace: true,
-      removeComments: true,
-      removeRedundantAttributes: true,
-      removeEmptyAttributes: true,
-      useShortDoctype: true,
-      minifyCSS: true,
-      minifyJS: true,
-    });
-
-    fs.writeFileSync(path.join(dist, file), minifiedHTML);
-
-    console.log(`Minified: ${file}`);
+    fs.writeFileSync(destinationPath, result);
   }
-  // -------------------------
-  // Copy Public Folder
-  // -------------------------
+}
 
+// -------------------------
+// Copy Public Folder
+// -------------------------
+
+function copyPublic() {
   console.log("Copying public assets...");
 
   if (fs.existsSync(publicDir)) {
-    const publicFiles = fs.readdirSync(publicDir);
-
-    for (const file of publicFiles) {
-      const sourcePath = path.join(publicDir, file);
-      const destinationPath = path.join(dist, file);
-
-      fs.cpSync(sourcePath, destinationPath, {
-        recursive: true,
-      });
-    }
+    fs.cpSync(publicDir, dist, {
+      recursive: true,
+    });
   }
+}
 
-  // -------------------------
-  // Copy SEO Files
-  // -------------------------
+// -------------------------
+// Copy SEO Files
+// -------------------------
 
-  for (const file of ["robots.txt", "sitemap.xml", "CNAME"]) {
-    const sourcePath = path.join(__dirname, file);
+function copySEO() {
+  console.log("Copying SEO files...");
+
+  const seoFiles = ["robots.txt", "sitemap.xml", "CNAME"];
+
+  for (const file of seoFiles) {
+    const sourcePath = path.join(root, file);
 
     if (fs.existsSync(sourcePath)) {
       fs.copyFileSync(sourcePath, path.join(dist, file));
+
+      console.log(`Copied: ${file}`);
     }
   }
-
-  console.log("-------------------------");
-  console.log("Build completed successfully!");
-  console.log("All source files processed.");
-  console.log("-------------------------");
 }
 
-build().catch((error) => {
-  console.error("Build failed:", error);
-  process.exit(1);
-});
+// -------------------------
+// Build
+// -------------------------
+
+async function build() {
+  try {
+    console.log("Processing source files...");
+
+    await processDirectory(src, path.join(dist, "src"));
+
+    await processRootHTML();
+
+    copyPublic();
+
+    copySEO();
+
+    console.log("");
+    console.log("-------------------------");
+    console.log("Build completed successfully!");
+    console.log("All files processed.");
+    console.log("-------------------------");
+  } catch (error) {
+    console.error("Build failed:", error);
+    process.exit(1);
+  }
+}
+
+build();

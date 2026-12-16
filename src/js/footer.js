@@ -23,7 +23,7 @@ class siteFooter extends HTMLElement {
 
               <ul class="flex flex-col gap-3.5">
                 <li class="text-lg"><a href="../project.html">نمونه کار های من</a></li>
-                <li class="text-lg"><a href="#">درباره من</a></li>
+                <li class="text-lg"><a href="./about.html">درباره من</a></li>
                 <li class="text-lg"><a href="./skills.html">مهارت من</a></li>
                 <li class="text-lg"><a href="#">بلاگ</a></li>
               </ul>

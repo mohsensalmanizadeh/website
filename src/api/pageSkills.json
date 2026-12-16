@@ -4,31 +4,31 @@
       "id": 1,
       "title": "HTML",
       "description": "ساختاردهی معنایی صفحات وب با رعایت اصول دسترسی‌پذیری و سئوی فنی",
-      "image": "public/img/html.png"
+      "image": "img/html.png"
     },
     {
       "id": 2,
       "title": "CSS",
       "description": "پیاده‌سازی چیدمان‌های مدرن با Flexbox و Grid، تایپوگرافی دقیق و طراحی واکنش‌گرا",
-      "image": "public/img/css-3.png"
+      "image": "img/css-3.png"
     },
     {
       "id": 3,
       "title": "JavaScript",
       "description": "ایجاد تعامل در رابط کاربری، مدیریت رویدادها، کار با DOM و پیاده‌سازی منطق سمت کاربر",
-      "image": "public/img/Js.png"
+      "image": "img/Js.png"
     },
     {
       "id": 4,
       "title": "Tailwind CSS",
       "description": "توسعه سریع و منظم رابط کاربری با کلاس‌های کمکی و طراحی واکنش‌گرا",
-      "image": "public/img/tailwind.jpeg"
+      "image": "img/tailwind.jpeg"
     },
     {
       "id": 5,
       "title": "WordPress",
       "description": "راه‌اندازی، سفارشی‌سازی قالب و مدیریت محتوای وب‌سایت",
-      "image": "public/img/wordpress.png"
+      "image": "img/wordpress.png"
     }
   ],
   "categories": [
@@ -51,7 +51,7 @@
   "learning": {
     "title": "JavaScript",
     "description": "تمرکز بر درک عمیق مفاهیم پایه، برنامه‌نویسی غیرهمگام (Async)، کار با APIها و نوشتن کدهای تمیزتر در پروژه‌های واقعی.",
-    "image": "public/img/Js.png",
+    "image": "img/Js.png",
     "status": "تمرکز فعلی"
   }
 }

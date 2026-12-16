@@ -8,6 +8,7 @@ import "../js/footer.js";
 const cartItem = document.getElementById("cart-item");
 const categoryStack = document.getElementById("category-stack");
 const learning = document.getElementById("learning");
+const errorMessage = document.getElementById("error-message");
 
 const getStack = async () => {
   try {
@@ -23,7 +24,36 @@ const getStack = async () => {
     renderTechnologies(data.categories);
     renderLearning(data.learning);
   } catch (error) {
-    console.log(error.message);
+    errorMessageElement.classList.add(
+      "fixed",
+      "bottom-6",
+      "left-6",
+      "z-50",
+      "flex",
+      "flex-col",
+      "gap-3",
+      "bg-gray-900",
+      "text-white",
+      "p-4",
+      "rounded-lg",
+      "shadow-lg",
+      "transition-opacity",
+      "duration-300",
+      "opacity-100",
+      "border-2",
+      "border-red-700",
+    );
+
+    if (!error.response) {
+      errorMessageElement.textContent =
+        "مشکلی در دریافت اطلاعات بوجود آمده است";
+    } else if (error.response.status === 404) {
+      errorMessageElement.textContent = "اطلاعات مورد نظر یافت نشد (کد 404)";
+    } else if (error.response.status === 500) {
+      errorMessageElement.textContent = "مشکلی در اتصال با سرور وجود دارد";
+    } else {
+      errorMessageElement.textContent = "سایر خطاهای پیش بینی نشده";
+    }
   }
 };
 
