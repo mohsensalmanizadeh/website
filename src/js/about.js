@@ -7,7 +7,6 @@ import "../js/footer.js";
 
 // get elements
 const aboutMe = document.getElementById("about-me");
-const myJourney = document.getElementById("my-journey");
 const myApproach = document.getElementById("my-approach");
 const support = document.getElementById("support");
 const errorMessage = document.getElementById("error-message");
@@ -19,11 +18,10 @@ const getAbout = async () => {
     const data = await response.json();
 
     renderHeroSection(data);
-    renderdMyJourney(data);
     renderdMyApproach(data);
     renderdSupport(data);
   } catch (error) {
-    errorMessageElement.classList.add(
+    errorMessage.classList.add(
       "fixed",
       "bottom-6",
       "left-6",
@@ -87,43 +85,6 @@ const renderHeroSection = (texts) => {
             alt=""
             class="w-70 h-70 rounded-full hidden md:block"
           />
-        </div>
-  `;
-};
-
-const renderdMyJourney = (rodmap) => {
-  const { title, description, items } = rodmap.journey;
-
-  myJourney.innerHTML += `
-   <h2 class="font-bold text-2xl">${title}</h2>
-        <p class="font-medium text-lg my-8">
-         ${description}
-        </p>
-
-        <div class="relative">
-          <!-- خط عمودی -->
-          <div class="absolute right-4 top-4 bottom-4 w-0.5 bg-gray-300"></div>
-
-          <div class="flex flex-col gap-5">
-    ${items.map((item) => {
-      return `
-            <div class="relative pr-12">
-              <!-- نقطه -->
-              <span
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-black rounded-full border-2 border-white z-10"
-              >
-              </span>
-
-              <!-- کارت -->
-              <div class="bg-black text-white p-6 rounded-2xl">
-                <h3 class="font-bold mb-3">${item.title}</h3>
-                <p>${item.description}</p>
-              </div>
-            </div>
-
-    `;
-    })}
-               </div>
         </div>
   `;
 };

@@ -3,55 +3,55 @@
     {
       "id": 1,
       "title": "HTML",
-      "description": "ساختاردهی معنایی صفحات وب با رعایت اصول دسترسی‌پذیری و سئوی فنی",
+      "description": "ساختاردهی معنایی صفحات وب، استفاده از تگ‌های استاندارد و ایجاد ساختار منظم برای محتوای وب‌سایت.",
       "image": "img/html.png"
     },
     {
       "id": 2,
       "title": "CSS",
-      "description": "پیاده‌سازی چیدمان‌های مدرن با Flexbox و Grid، تایپوگرافی دقیق و طراحی واکنش‌گرا",
+      "description": "استایل‌دهی صفحات وب، پیاده‌سازی چیدمان با Flexbox و Grid و طراحی رابط‌های کاربری واکنش‌گرا.",
       "image": "img/css-3.png"
     },
     {
       "id": 3,
       "title": "JavaScript",
-      "description": "ایجاد تعامل در رابط کاربری، مدیریت رویدادها، کار با DOM و پیاده‌سازی منطق سمت کاربر",
+      "description": "پیاده‌سازی قابلیت‌های تعاملی، کار با DOM، مدیریت رویدادها، توابع، آرایه‌ها و دریافت اطلاعات از API.",
       "image": "img/Js.png"
     },
     {
       "id": 4,
       "title": "Tailwind CSS",
-      "description": "توسعه سریع و منظم رابط کاربری با کلاس‌های کمکی و طراحی واکنش‌گرا",
+      "description": "ساخت رابط‌های کاربری با استفاده از کلاس‌های کاربردی، مدیریت چیدمان و پیاده‌سازی طراحی واکنش‌گرا.",
       "image": "img/tailwind.jpeg"
     },
     {
       "id": 5,
       "title": "WordPress",
-      "description": "راه‌اندازی، سفارشی‌سازی قالب و مدیریت محتوای وب‌سایت",
+      "description": "راه‌اندازی و مدیریت وب‌سایت، کار با قالب‌ها و سفارشی‌سازی بخش‌های مختلف وردپرس.",
       "image": "img/wordpress.png"
     }
   ],
   "categories": [
     {
       "id": 1,
-      "name": "توسعه‌دهنده فرانت‌اند",
+      "name": "توسعه فرانت‌اند",
       "technologies": ["HTML", "CSS", "JavaScript", "Tailwind CSS"]
     },
     {
       "id": 2,
-      "name": "سیستم مدیریت محتوا",
-      "technologies": ["WordPress"]
+      "name": "ابزارهای توسعه",
+      "technologies": ["Git", "GitHub", "Visual Studio Code"]
     },
     {
       "id": 3,
-      "name": "ابزارهای توسعه",
-      "technologies": ["Git", "GitHub", "Visual Studio Code"]
+      "name": "سیستم مدیریت محتوا",
+      "technologies": ["WordPress"]
     }
   ],
   "learning": {
-    "title": "JavaScript",
-    "description": "تمرکز بر درک عمیق مفاهیم پایه، برنامه‌نویسی غیرهمگام (Async)، کار با APIها و نوشتن کدهای تمیزتر در پروژه‌های واقعی.",
-    "image": "img/Js.png",
+    "title": "React",
+    "description": "پیاده‌سازی رابط‌های کاربری با کامپوننت‌های قابل استفاده مجدد، مدیریت وضعیت (State)، مسیریابی و ساختاردهی پروژه‌های فرانت‌اند با React.",
+    "image": "img/React.png",
     "status": "تمرکز فعلی"
   }
 }

@@ -53,17 +53,17 @@ class siteFooter extends HTMLElement {
               <ul class="flex flex-col gap-3">
                 <li class="flex gap-1 items-center text-lg">
                   <i class="fa-brands fa-telegram"></i>
-                  تلگرام
+                 <a href="https://t.me/kamaloio" > تلگرام</a>
                 </li>
 
                 <li class="flex gap-1 items-center text-lg">
                   <i class="fa-brands fa-instagram"></i>
-                  اینستاگرام
+                  <a href="https://www.instagram.com/awat.dev/" >اینستاگرام</a>
                 </li>
 
                 <li class="flex gap-1 items-center text-lg">
                   <i class="fa-brands fa-linkedin"></i>
-                  لینکدین
+                 <a href="https://www.linkedin.com/in/mohsen-salmanizadeh-b16688349/" >لینکدین</a>
                 </li>
               </ul>
             </div>

@@ -24,7 +24,7 @@ const getStack = async () => {
     renderTechnologies(data.categories);
     renderLearning(data.learning);
   } catch (error) {
-    errorMessageElement.classList.add(
+    errorMessage.classList.add(
       "fixed",
       "bottom-6",
       "left-6",
@@ -67,7 +67,7 @@ const renderStack = (items) => {
          <div class="bg-black p-4 rounded-lg">
           <div class="flex items-center justify-between gap-4">
             <h2 class="text-white text-2xl">${title}</h2>
-            <img src="${image}" alt="" class="w-10 h-10" />
+            <img src="${image}" alt="${title}" class="w-10 h-10" />
           </div>
           <p class="text-gray-300 leading-8 mt-4">
           ${description}
@@ -115,7 +115,7 @@ function renderLearning(element) {
                 ${description}
               </p>
             </div>
-            <img src="${image}" alt="" />
+            <img src="${image}" alt="${title}" class="w-15 h-15" />
     `;
 }
 
