@@ -2,148 +2,141 @@
 import "../js/header.js";
 
 // import footer
-
 import "../js/footer.js";
 
 // get elements
 const aboutMe = document.getElementById("about-me");
+const stats = document.getElementById("stats");
 const myApproach = document.getElementById("my-approach");
 const support = document.getElementById("support");
 const errorMessage = document.getElementById("error-message");
+
+const showError = (message) => {
+  errorMessage.textContent = message;
+  errorMessage.classList.remove("hidden");
+};
 
 const getAbout = async () => {
   try {
     const response = await fetch(new URL("../api/about.json", import.meta.url));
 
+    // fetch does not throw on 404/500, so check the status manually
+    if (!response.ok) {
+      const httpError = new Error("HTTP error");
+      httpError.status = response.status;
+      throw httpError;
+    }
+
     const data = await response.json();
 
-    renderHeroSection(data);
-    renderdMyApproach(data);
-    renderdSupport(data);
+    renderHeroSection(data.hero);
+    renderStats(data.stats);
+    renderMyApproach(data.approach);
+    renderSupport(data.cta);
   } catch (error) {
-    errorMessage.classList.add(
-      "fixed",
-      "bottom-6",
-      "left-6",
-      "z-50",
-      "flex",
-      "flex-col",
-      "gap-3",
-      "bg-gray-900",
-      "text-white",
-      "p-4",
-      "rounded-lg",
-      "shadow-lg",
-      "transition-opacity",
-      "duration-300",
-      "opacity-100",
-      "border-2",
-      "border-red-700",
-    );
-
-    if (!error.response) {
-      errorMessageElement.textContent =
-        "مشکلی در دریافت اطلاعات بوجود آمده است";
-    } else if (error.response.status === 404) {
-      errorMessageElement.textContent = "اطلاعات مورد نظر یافت نشد (کد 404)";
-    } else if (error.response.status === 500) {
-      errorMessageElement.textContent = "مشکلی در اتصال با سرور وجود دارد";
+    if (error.status === 404) {
+      showError("اطلاعات مورد نظر یافت نشد (کد 404)");
+    } else if (error.status === 500) {
+      showError("مشکلی در اتصال با سرور وجود دارد");
+    } else if (error.status) {
+      showError("خطای پیش‌بینی‌نشده‌ای رخ داد");
     } else {
-      errorMessageElement.textContent = "سایر خطاهای پیش بینی نشده";
+      showError("مشکلی در دریافت اطلاعات به وجود آمده است");
     }
   }
 };
 
-const renderHeroSection = (texts) => {
-  const { label, title, subtitle, description, image, button } = texts.hero;
-
+const renderHeroSection = ({
+  title,
+  subtitle,
+  description,
+  image,
+  imageAlt,
+  button,
+}) => {
   aboutMe.innerHTML = `
-    <div class="basis-1/2">
-          <span class="bg-gray-100 py-1 px-3 rounded-2xl border border-gray-200"
-            >${label}</span
-          >
-          <h2 class="font-bold text-2xl my-4 lg:text-3xl">
-          ${title}
-          </h2>
-          <p class="font-bold text-gray-500 text-2xl mb-4">
-            ${subtitle}
-          </p>
-          <p class="font-bold leading-8 text-gray-600 mb-4">
-            ${description}
-          </p>
-          <button
-            class="bg-black text-white font-bold text-lg p-4 rounded-2xl mb-4"
-          >
-            <a href="${button.link}" target="_blank">${button.text}</a>
-            <i class="fa fa-arrow-left"></i>
-          </button>
-        </div>
+    <div class="md:basis-2/3">
+      <h1 class="font-bold text-2xl mb-3 lg:text-4xl">${title}</h1>
+      <p class="font-bold text-gray-700 text-xl mb-4 lg:text-2xl">${subtitle}</p>
+      <p class="leading-8 text-gray-700 mb-6 max-w-prose">${description}</p>
+      <a
+        href="${button.link}"
+        class="inline-flex items-center gap-2 bg-black text-white font-bold text-lg px-6 py-4 rounded-2xl"
+      >
+        ${button.text}
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      </a>
+    </div>
 
-        <div class="basis-1/2 flex justify-end">
-          <img
-            src="${image}"
-            alt=""
-            class="w-70 h-70 rounded-full hidden md:block"
-          />
-        </div>
+    <div class="order-first flex justify-center md:order-0 md:basis-1/3 md:justify-end">
+      <img
+        src="${image}"
+        alt="${imageAlt}"
+        width="288"
+        height="288"
+        class="w-48 h-48 rounded-full object-cover md:w-72 md:h-72"
+      />
+    </div>
   `;
 };
 
-const renderdMyApproach = (app) => {
-  const { title, description, items } = app.approach;
-
-  myApproach.innerHTML += `
-  
-        <h2 class="font-bold text-2xl mb-8">${title}</h2>
-        <p class="mb-8">${description}</p>
-        <div class="flex flex-col gap-3 md:flex-row">
-        
-        ${items
-          .map((item) => {
-            return `
-          <div class="bg-black text-white rounded-2xl p-4">
-           <div class="flex items-center justify-between mb-8">
-            <h2>${item.title}</h2>
-            <i class="${item.icon}"></i>
-          </div>
-          <p class="leading-8 text-gray-300">
-            ${item.description}
-          </p>
-          </div>
-          `;
-          })
-          .join("")}
-        
-        </div>
-
+const renderStats = (items) => {
+  stats.innerHTML = `
+    <div class="grid gap-3 sm:grid-cols-3">
+      ${items
+        .map(
+          ({ value, label }) => `
+        <div class="bg-black text-white rounded-2xl p-6">
+          <p class="font-bold text-xl">${value}</p>
+          <p class="text-gray-300">${label}</p>
+        </div>`,
+        )
+        .join("")}
+    </div>
   `;
 };
 
-const renderdSupport = (actions) => {
-  const { title, description, button } = actions.cta;
-
-  support.innerHTML += `
-          <div
-          class="bg-black text-white p-12 rounded-2xl flex flex-col items-center justify-between md:flex-row"
-        >
-          <div class="flex flex-col gap-5 basis-1/2">
-            <h2 class="font-bold text-2xl text-center md:text-right">
-              ${title}
-            </h2>
-            <p class="leading-8 text-center md:text-right">
-              ${description}
-            </p>
+const renderMyApproach = ({ title, description, items }) => {
+  myApproach.innerHTML = `
+    <h2 class="font-bold text-2xl mb-4">${title}</h2>
+    <p class="mb-8">${description}</p>
+    <div class="grid gap-3 md:grid-cols-3">
+      ${items
+        .map(
+          (item) => `
+        <article class="bg-black text-white rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="grid place-items-center w-10 h-10 rounded-full bg-neutral-800 shrink-0">
+              <i class="${item.icon}" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-bold text-lg">${item.title}</h3>
           </div>
-          <div class="w-full md:w-auto">
-            <button
-              class="flex items-center gap-2 justify-center bg-gray-600 py-3 px-6 rounded-2xl w-full mt-10 md:w-auto md:m-auto"
-            >
-              <a href="${button.link}">${button.text}</a>
-              <i class="fa fa-arrow-left"></i>
-            </button>
-                  </div>
-            </div>
-            `;
+          <p class="leading-8 text-gray-300">${item.description}</p>
+        </article>`,
+        )
+        .join("")}
+    </div>
+  `;
+};
+
+const renderSupport = ({ title, description, button }) => {
+  support.innerHTML = `
+    <div class="bg-black text-white p-8 rounded-2xl flex flex-col items-center gap-8 md:p-12 md:flex-row md:justify-between">
+      <div class="flex flex-col gap-4 text-center md:basis-2/3 md:text-right">
+        <h2 class="font-bold text-2xl">${title}</h2>
+        <p class="leading-8">${description}</p>
+      </div>
+      <a
+        href="${button.link}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 bg-neutral-600 hover:bg-neutral-500 py-3 px-6 rounded-2xl w-full md:w-auto"
+      >
+        ${button.text}
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      </a>
+    </div>
+  `;
 };
 
 getAbout();
